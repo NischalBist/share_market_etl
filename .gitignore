@@ -1,0 +1,88 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------- Airflow / Astronomer ----------
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+logs/
+.astro/
+astro_output/
+unittests.cfg
+*.log
+
+# ---------- dbt ----------
+target/
+dbt_packages/
+dbt_modules/
+logs/
+.dbt/
+profiles.yml
+
+# ---------- Docker ----------
+*.pid
+docker-compose.override.yml
+.docker/
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---------- IDE / editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ---------- OS ----------
+Thumbs.db
+Desktop.ini
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Testing / coverage ----------
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.tox/
+
+# ---------- Misc ----------
+*.bak
+*.tmp
+*.orig

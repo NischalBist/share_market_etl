@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: stg_companies
+    description: >
+      Staging model for company data ingested from the companies API.
+      Sector information arrives pre-joined/denormalized from the source API
+      (no join is performed in this model).
+
+    columns:
+      - name: company_id
+        description: Unique identifier for each company.
+        tests:
+          - not_null
+
+      - name: company_name
+        description: Name of the company.
+        tests:
+          - not_null
+
+      - name: stock_symbol
+        description: Ticker symbol, standardized to uppercase.
+        tests:
+          - not_null
+          - unique
+
+      - name: sector_id
+        description: Identifier for the company's sector, as provided by the source API.
+
+      - name: sector_name
+        description: >
+          Name of the sector, denormalized at the source (API returns this
+          joined with company data already).
+
+      - name: _loaded_at
+        description: Timestamp when the record was loaded into the raw layer.
+        tests:
+          - not_null
+
+  - name: stg_share_prices
+    description: >
+      Staging model for daily share price data ingested from the share prices API.
+      One row per stock symbol per trade date.
+
+    columns:
+      - name: stock_symbol
+        description: Ticker symbol for the company.
+        tests:
+          - not_null
+
+      - name: company_name
+        description: Name of the company associated with the stock symbol.
+        tests:
+          - not_null
+
+      - name: amount
+        description: Total value traded, in local currency.
+
+      - name: max_price
+        description: Highest price the stock reached during the trading session.
+
+      - name: no_of_transactions
+        description: Number of individual transactions recorded for the stock on this date.
+
+      - name: difference_rs
+        description: Change in price (in rupees) compared to the previous close.
+
+      - name: ltv
+        description: Last traded value/price for the stock.
+
+      - name: opening_price
+        description: Price at market open.
+
+      - name: percentage_change
+        description: Percentage change in price compared to the previous closing price.
+
+      - name: previous_closing
+        description: Closing price from the previous trading session.
+
+      - name: closing_price
+        description: Price at market close.
+        tests:
+          - not_null
+
+      - name: volume
+        description: Number of shares traded during the session.
+
+      - name: as_of_date
+        description: Timestamp indicating when this price snapshot was recorded.
+
+      - name: as_of_date_string
+        description: >
+          String representation of as_of_date as provided by the source API,
+          kept alongside the parsed timestamp for traceability/debugging.
+
+      - name: data_type
+        description: Indicates the type/category of this data record as provided by the source.
+
+      - name: trade_date
+        description: The trading date this record corresponds to.
+        tests:
+          - not_null
+
+      - name: _loaded_at
+        description: Timestamp when the record was loaded into the raw layer.
+        tests:
+          - not_null
+
+  - name: stg_share_summary
+    description: >
+      Staging model for daily aggregated share trading summary data,
+      ingested from the share summary API. One row per trade date.
+
+    columns:
+      - name: trade_date
+        description: The trading date this summary record corresponds to.
+        tests:
+          - not_null
+          - unique
+
+      - name: total_amount
+        description: Total value traded across all stocks for the given trade date.
+
+      - name: total_shares
+        description: Total number of shares traded across all stocks for the given trade date.
+
+      - name: total_transactions
+        description: Total number of transactions recorded across all stocks for the given trade date.
+
+      - name: _loaded_at
+        description: Timestamp when the record was loaded into the raw layer.
+        tests:
+          - not_null

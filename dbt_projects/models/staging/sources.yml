@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: dwh
+    schema: raw
+    description: "Source data for the stocks"
+
+    tables:
+      - name: companies
+        description: "Companies information for the stocks"
+      - name: share_prices
+        description: "Share prices information for the stocks"
+      - name: share_summary
+        description: "Share summary information for the stocks"
